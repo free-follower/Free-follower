@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puan Sistemi</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding-top: 50px; background-color: #f4f4f4; }
+        .score-box { font-size: 24px; margin-bottom: 20px; }
+        .btn { 
+            padding: 15px 30px; 
+            font-size: 18px; 
+            cursor: pointer; 
+            background-color: #007bff; 
+            color: white; 
+            border: none; 
+            border-radius: 5px; 
+        }
+        .btn:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+
+    <div class="score-box">
+        Mevcut Puanın: <span id="puan-gosterge">0</span>
+    </div>
+
+    <button class="btn" onclick="puanVerVeGit()">Puan Kazan ve Siteye Git</button>
+
+    <script>
+        // Sayfa yüklendiğinde puanı kontrol et
+        let puan = localStorage.getItem("kullaniciPuani");
+
+        // Eğer daha önce hiç puan kaydedilmemişse (ilk kez giriyorsa) 0 yap
+        if (puan === null) {
+            puan = 0;
+            localStorage.setItem("kullaniciPuani", puan);
+        }
+
+        // Ekranda puanı göster
+        document.getElementById("puan-gosterge").innerText = puan;
+
+        function puanVerVeGit() {
+            // Mevcut puanı al, 1000 ekle
+            let yeniPuan = parseInt(puan) + 1000;
+            
+            // Yeni puanı kaydet
+            localStorage.setItem("kullaniciPuani", yeniPuan);
+            
+            // Kullanıcıyı yönlendir
+            window.location.href = "https://linkforge-dcn0d.netlify.app/";
+        }
+    </script>
+
+</body>
+</html>
